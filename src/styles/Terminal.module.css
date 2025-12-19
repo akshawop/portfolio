@@ -1,0 +1,845 @@
+/**
+ * Terminal Component Styles - Professional & Clean Design
+ * Responsive interface with terminal green (#00ff55)
+ */
+
+* {
+    box-sizing: border-box;
+}
+::placeholder {
+    user-select: none;
+}
+/* Reset button and link default styles */
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+}
+
+.terminalContainer {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #1e1e1e;
+    color: #e0e0e0;
+    font-family: "SF Mono", "Monaco", "Menlo", "Inconsolata", monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Canvas background - network animation */
+.canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    opacity: 0.08;
+}
+
+/* Scanlines CRT effect */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.015),
+        rgba(0, 0, 0, 0.015) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1;
+    animation: flicker 0.2s infinite;
+}
+
+@keyframes flicker {
+    0% {
+        opacity: 0.97;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Light Mode */
+.terminalContainer.lightMode {
+    background: #fafafa;
+    color: #333333;
+}
+
+.terminalContainer.lightMode .canvas {
+    opacity: 0.05;
+}
+
+/* Terminal Main Container */
+.terminal {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: transparent;
+}
+
+/* Status Bar */
+.statusBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(30, 30, 30, 0.92);
+    backdrop-filter: blur(10px);
+    font-size: 12px;
+    color: #888;
+    gap: 20px;
+}
+
+.terminalContainer.lightMode .statusBar {
+    background: rgba(250, 250, 250, 0.92);
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+    color: #999;
+}
+
+.statusLeft,
+.statusRight {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.statusLeft {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+
+.statusRight {
+    gap: 12px;
+}
+
+.statusRight a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    color: #00ff55;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    padding: 4px;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.terminalContainer.lightMode .statusRight a {
+    color: #00aa33;
+}
+
+.statusRight a:hover {
+    background: rgba(0, 255, 85, 0.1);
+    transform: scale(1.1);
+}
+
+.statusRight a:active {
+    background: rgba(0, 255, 85, 0.2);
+    transform: scale(0.95);
+}
+
+.statusRight a:focus {
+    outline: none;
+}
+
+/* Buttons */
+.themeToggle,
+.guiToggle {
+    background: transparent;
+    border: none;
+    color: #00ff55;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.terminalContainer.lightMode .themeToggle,
+.terminalContainer.lightMode .guiToggle {
+    border-color: rgba(0, 170, 51, 0.4);
+    color: #00aa33;
+}
+
+.themeToggle:hover,
+.guiToggle:hover {
+    border-color: #00ff55;
+    background: rgba(0, 255, 85, 0.1);
+    box-shadow: 0 0 8px rgba(0, 255, 85, 0.2);
+    scale: 1.1;
+}
+
+.themeToggle:active,
+.guiToggle:active {
+    background: rgba(0, 255, 85, 0.15);
+    transform: scale(0.95);
+}
+
+.themeToggle:focus,
+.guiToggle:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.terminalContainer.lightMode .themeToggle:hover,
+.terminalContainer.lightMode .guiToggle:hover {
+    border-color: #00aa33;
+    background: rgba(0, 170, 51, 0.1);
+    box-shadow: 0 0 8px rgba(0, 170, 51, 0.15);
+}
+
+/* Terminal Content Area */
+.terminalContent {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: transparent;
+}
+
+.terminalContent::-webkit-scrollbar {
+    width: 10px;
+}
+
+.terminalContent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.terminalContent::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 85, 0.2);
+    border-radius: 5px;
+}
+
+.terminalContent::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 255, 85, 0.4);
+}
+
+.terminalContainer.lightMode .terminalContent::-webkit-scrollbar-thumb {
+    background: rgba(0, 170, 51, 0.2);
+}
+
+.terminalContainer.lightMode .terminalContent::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 170, 51, 0.4);
+}
+
+/* Terminal Line */
+.terminalLine {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    animation: slideIn 0.2s ease;
+    word-wrap: break-word;
+    white-space: normal;
+    font-size: 16px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.prompt {
+    color: #00ff55;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(0, 255, 85, 0.2);
+    white-space: nowrap;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+}
+
+.terminalContainer.lightMode .prompt {
+    color: #00aa33;
+    text-shadow: none;
+}
+
+.commandText {
+    flex: 1;
+    word-break: break-word;
+    color: #e0e0e0;
+}
+
+.terminalContainer.lightMode .commandText {
+    color: #333333;
+}
+
+.outputText {
+    color: #b0b0b0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 8px 0;
+    border-left: 2px solid #00ff55;
+    padding-left: 12px;
+    margin-top: 2px;
+    line-height: 1.6;
+}
+
+.terminalContainer.lightMode .outputText {
+    color: #555555;
+    border-left-color: #00aa33;
+}
+
+.errorText {
+    color: #ff6b6b;
+    margin-top: 2px;
+    padding: 0;
+    border-left: 2px solid #ff6b6b;
+    padding-left: 12px;
+}
+
+.terminalContainer.lightMode .errorText {
+    color: #cc241d;
+    border-left-color: #cc241d;
+}
+
+.bootMessage {
+    color: #00ff55;
+    text-shadow: 0 0 8px rgba(0, 255, 85, 0.15);
+    font-size: 12px;
+    opacity: 0.8;
+    letter-spacing: 0.3px;
+}
+
+.terminalContainer.lightMode .bootMessage {
+    color: #00aa33;
+    text-shadow: none;
+}
+
+/* Input Line */
+.inputLine {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(30, 30, 30, 0.92);
+    position: relative;
+}
+
+.terminalContainer.lightMode .inputLine {
+    border-top-color: rgba(0, 0, 0, 0.05);
+    background: rgba(250, 250, 250, 0.92);
+}
+
+.inputField {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #e0e0e0;
+    font-family: inherit;
+    font-size: inherit;
+    outline: none;
+    caret-color: rgba(0, 255, 85, 0.6);
+}
+
+.terminalContainer.lightMode .inputField {
+    color: #333333;
+    caret-color: rgba(0, 170, 51, 0.6);
+}
+
+.inputField::placeholder {
+    color: #555555;
+}
+
+.terminalContainer.lightMode .inputField::placeholder {
+    color: #aaaaaa;
+}
+
+.cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: rgba(0, 255, 85, 0.6);
+    margin-left: 1px;
+    animation: blink 1s infinite;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.terminalContainer.lightMode .cursor {
+    background: rgba(0, 170, 51, 0.6);
+    box-shadow: none;
+}
+
+@keyframes blink {
+    0%,
+    49% {
+        opacity: 1;
+    }
+    50%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Suggestion */
+.suggestion {
+    position: absolute;
+    bottom: 45px;
+    left: 24px;
+    background: rgba(0, 255, 85, 0.1);
+    border: 1px solid #00ff55;
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: #00ff55;
+    white-space: nowrap;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0, 255, 85, 0.2);
+}
+
+.terminalContainer.lightMode .suggestion {
+    background: rgba(0, 170, 51, 0.08);
+    border-color: #00aa33;
+    color: #00aa33;
+    box-shadow: 0 2px 12px rgba(0, 170, 51, 0.15);
+}
+
+/* Footer */
+.footer {
+    padding: 10px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(30, 30, 30, 0.92);
+    font-size: 10px;
+    color: #666;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+.terminalContainer.lightMode .footer {
+    border-top-color: rgba(0, 0, 0, 0.05);
+    background: rgba(250, 250, 250, 0.92);
+    color: #999;
+}
+
+.footer a {
+    color: #00ff55;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.terminalContainer.lightMode .footer a {
+    color: #00aa33;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    filter: brightness(1.2);
+}
+
+/* GUI Mode */
+.guiWrapper {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: rgba(30, 30, 30, 0.95);
+}
+
+.terminalContainer.lightMode .guiWrapper {
+    background: rgba(250, 250, 250, 0.95);
+}
+
+.guiHeader {
+    padding: 40px;
+    border-bottom: 2px solid #00ff55;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.terminalContainer.lightMode .guiHeader {
+    border-bottom-color: #00aa33;
+}
+
+.guiHeader .statusRight {
+    display: flex;
+    gap: 12px;
+}
+
+.guiHeader .guiToggle,
+.guiHeader .themeToggle {
+    background: transparent;
+    border: 1px solid rgba(0, 255, 85, 0.4);
+    color: #00ff55;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.terminalContainer.lightMode .guiHeader .guiToggle,
+.terminalContainer.lightMode .guiHeader .themeToggle {
+    border-color: rgba(0, 170, 51, 0.4);
+    color: #00aa33;
+}
+
+.guiHeader .guiToggle:hover,
+.guiHeader .themeToggle:hover {
+    border-color: #00ff55;
+    background: rgba(0, 255, 85, 0.1);
+}
+
+.terminalContainer.lightMode .guiHeader .guiToggle:hover,
+.terminalContainer.lightMode .guiHeader .themeToggle:hover {
+    border-color: #00aa33;
+    background: rgba(0, 170, 51, 0.1);
+}
+
+.headerLeft h1 {
+    font-size: 32px;
+    color: #00ff55;
+    margin: 0 0 8px 0;
+    text-shadow: 0 0 20px rgba(0, 255, 85, 0.2);
+    font-weight: 700;
+}
+
+.terminalContainer.lightMode .headerLeft h1 {
+    color: #00aa33;
+    text-shadow: none;
+}
+
+.headerLeft p {
+    font-size: 14px;
+    color: #999;
+    margin: 0;
+}
+
+.terminalContainer.lightMode .headerLeft p {
+    color: #666;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+}
+
+.terminalContainer.lightMode .tabs {
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+.tab {
+    flex: 1;
+    max-width: 150px;
+    padding: 12px 24px;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: #999;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+.tab.active {
+    border-bottom-color: #00ff55;
+    color: #00ff55;
+}
+
+.tab:hover {
+    color: #00ff55;
+    border-bottom-color: #00ff55;
+}
+
+.terminalContainer.lightMode .tab {
+    color: #aaa;
+}
+
+.terminalContainer.lightMode .tab:hover,
+.terminalContainer.lightMode .tab.active {
+    color: #00aa33;
+    border-bottom-color: #00aa33;
+}
+
+.guiContent {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+    color: #b0b0b0;
+}
+
+.terminalContainer.lightMode .guiContent {
+    color: #555;
+}
+
+.guiContent h2 {
+    font-size: 24px;
+    color: #00ff55;
+    margin: 0 0 20px 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.terminalContainer.lightMode .guiContent h2 {
+    color: #00aa33;
+}
+
+.guiContent h3 {
+    font-size: 16px;
+    color: #e0e0e0;
+    margin: 20px 0 10px 0;
+    font-weight: 600;
+}
+
+.terminalContainer.lightMode .guiContent h3 {
+    color: #333;
+}
+
+.guiContent p {
+    line-height: 1.8;
+    margin: 0 0 20px 0;
+    font-size: 14px;
+}
+
+.guiContent ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.guiContent li {
+    padding: 8px 0;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.guiContent li::before {
+    content: "#";
+    position: absolute;
+    left: 0;
+    color: #00ff55;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .terminalContainer {
+        font-size: 12px;
+    }
+
+    .statusBar {
+        padding: 10px 16px;
+        gap: 12px;
+    }
+
+    .statusLeft,
+    .statusRight {
+        gap: 10px;
+    }
+
+    .terminalContent {
+        padding: 16px;
+        gap: 4px;
+    }
+
+    .inputLine {
+        padding: 10px 16px;
+    }
+
+    .footer {
+        padding: 8px 16px;
+        font-size: 9px;
+    }
+
+    .guiHeader {
+        padding: 24px;
+    }
+
+    .guiHeader h1 {
+        font-size: 24px;
+    }
+
+    .guiContent {
+        padding: 24px;
+    }
+
+    .tab {
+        font-size: 12px;
+        padding: 10px 16px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .terminalContainer {
+        font-size: 11px;
+    }
+
+    .statusBar {
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .statusLeft {
+        order: 2;
+        width: 100%;
+        font-size: 10px;
+    }
+
+    .statusRight {
+        order: 1;
+        width: auto;
+        gap: 8px;
+    }
+
+    .terminalContent {
+        padding: 12px;
+        gap: 3px;
+    }
+
+    .inputLine {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .prompt {
+        font-size: 10px;
+    }
+
+    .commandText,
+    .outputText {
+        font-size: 11px;
+    }
+
+    .footer {
+        padding: 6px 12px;
+        font-size: 8px;
+    }
+
+    .guiHeader {
+        padding: 16px;
+    }
+
+    .guiHeader h1 {
+        font-size: 20px;
+    }
+
+    .guiContent {
+        padding: 16px;
+    }
+
+    .tab {
+        font-size: 11px;
+        padding: 8px 12px;
+    }
+}
+
+/* Skills Section Styling */
+.skillsContainer {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.skillSection {
+    margin-bottom: 24px;
+}
+
+.categoryTitle {
+    font-size: 15px;
+    color: #00ff55;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.terminalContainer.lightMode .categoryTitle {
+    color: #00aa33;
+}
+
+.skillsGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.skillBadge {
+    padding: 8px 14px;
+    border: 1px solid rgba(0, 255, 85, 0.3);
+    border-radius: 4px;
+    background: rgba(0, 255, 85, 0.05);
+    color: #e0e0e0;
+    font-size: 13px;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.terminalContainer.lightMode .skillBadge {
+    border-color: rgba(0, 170, 51, 0.3);
+    background: rgba(0, 170, 51, 0.05);
+    color: #333333;
+}
+
+.skillBadge:hover {
+    border-color: rgba(0, 255, 85, 0.6);
+    background: rgba(0, 255, 85, 0.1);
+}
+
+.terminalContainer.lightMode .skillBadge:hover {
+    border-color: rgba(0, 170, 51, 0.6);
+    background: rgba(0, 170, 51, 0.1);
+}
+
+/* Print Styles */
+@media print {
+    .statusBar,
+    .footer,
+    .inputLine,
+    .canvas,
+    .scanlines {
+        display: none;
+    }
+}
